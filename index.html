@@ -1,0 +1,378 @@
+import React, { useState, useEffect } from ‘react’;
+import { TrendingUp, BookOpen, DollarSign, Users, Globe, Star, Play, ChevronRight, BarChart3, Shield, Zap, Award } from ‘lucide-react’;
+
+const TradingPlatformMVP = () => {
+const [currentLang, setCurrentLang] = useState(‘ar’);
+const [selectedPlan, setSelectedPlan] = useState(’’);
+const [aiAnalysis, setAiAnalysis] = useState(null);
+
+const translations = {
+ar: {
+title: “منصة التداول الحلال”,
+subtitle: “تعلم وابدأ الاستثمار الحلال من الصفر”,
+features: “الميزات الرئيسية”,
+courses: “الكورسات التعليمية”,
+pricing: “الأسعار والاشتراكات”,
+aiAnalysis: “التحليل بالذكاء الاصطناعي”,
+investment: “بدء الاستثمار”,
+feature1: “تعليم من الصفر لجميع الأعمار”,
+feature2: “دعم جميع اللغات”,
+feature3: “استثمار حلال 100%”,
+feature4: “تحليل ذكي للأسهم”,
+feature5: “ربط مع البنوك الكبرى”,
+feature6: “عمولة 2% فقط”,
+basicPlan: “الخطة الأساسية”,
+premiumPlan: “الخطة المتقدمة”,
+basicPrice: “$99 - التعليم الأساسي”,
+premiumPrice: “$149 - دروس أونلاين مع خبراء”,
+startLearning: “ابدأ التعلم”,
+getAnalysis: “احصل على تحليل ذكي”,
+startInvesting: “ابدأ الاستثمار”
+},
+en: {
+title: “Halal Trading Platform”,
+subtitle: “Learn and Start Halal Investment from Zero”,
+features: “Key Features”,
+courses: “Educational Courses”,
+pricing: “Pricing & Subscriptions”,
+aiAnalysis: “AI Analysis”,
+investment: “Start Investment”,
+feature1: “Learning from scratch for all ages”,
+feature2: “Support for all languages”,
+feature3: “100% Halal Investment”,
+feature4: “Smart Stock Analysis”,
+feature5: “Connection with Major Banks”,
+feature6: “Only 2% Commission”,
+basicPlan: “Basic Plan”,
+premiumPlan: “Premium Plan”,
+basicPrice: “$99 - Basic Education”,
+premiumPrice: “$149 - Online Lessons with Experts”,
+startLearning: “Start Learning”,
+getAnalysis: “Get Smart Analysis”,
+startInvesting: “Start Investing”
+}
+};
+
+const t = translations[currentLang];
+
+const stockData = [
+{ name: “ARAMCO”, price: 32.50, change: “+2.1%”, halal: true },
+{ name: “SABIC”, price: 98.20, change: “-0.5%”, halal: true },
+{ name: “STC”, price: 45.80, change: “+1.8%”, halal: true },
+{ name: “NCB”, price: 42.30, change: “+0.9%”, halal: true }
+];
+
+const generateAIAnalysis = () => {
+const analyses = [
+{
+stock: “ARAMCO”,
+recommendation: currentLang === ‘ar’ ? “شراء قوي” : “Strong Buy”,
+confidence: “87%”,
+reason: currentLang === ‘ar’ ? “توقعات إيجابية لأسعار النفط” : “Positive oil price forecasts”
+},
+{
+stock: “SABIC”,
+recommendation: currentLang === ‘ar’ ? “احتفاظ” : “Hold”,
+confidence: “72%”,
+reason: currentLang === ‘ar’ ? “استقرار في الأداء المالي” : “Stable financial performance”
+}
+];
+
+```
+setAiAnalysis(analyses[Math.floor(Math.random() * analyses.length)]);
+```
+
+};
+
+return (
+<div className=“min-h-screen bg-gradient-to-br from-emerald-50 to-blue-50” dir={currentLang === ‘ar’ ? ‘rtl’ : ‘ltr’}>
+{/* Header */}
+<header className="bg-white shadow-lg">
+<div className="max-w-7xl mx-auto px-4 py-4">
+<div className="flex justify-between items-center">
+<div className="flex items-center space-x-3">
+<TrendingUp className="h-8 w-8 text-emerald-600" />
+<h1 className="text-2xl font-bold text-gray-800">{t.title}</h1>
+</div>
+
+```
+        <div className="flex items-center space-x-4">
+          <select 
+            value={currentLang} 
+            onChange={(e) => setCurrentLang(e.target.value)}
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+          <Globe className="h-5 w-5 text-gray-600" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {/* Hero Section */}
+  <section className="py-20 px-4">
+    <div className="max-w-4xl mx-auto text-center">
+      <h2 className="text-5xl font-bold text-gray-800 mb-6">{t.subtitle}</h2>
+      <p className="text-xl text-gray-600 mb-8">
+        {currentLang === 'ar' 
+          ? "منصة شاملة للتعليم والاستثمار الحلال مع دعم الذكاء الاصطناعي"
+          : "Comprehensive platform for halal education and investment with AI support"
+        }
+      </p>
+      <div className="flex justify-center space-x-4">
+        <button className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors flex items-center">
+          <Play className="h-5 w-5 mr-2" />
+          {t.startLearning}
+        </button>
+        <button className="border border-emerald-600 text-emerald-600 px-8 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-colors">
+          {currentLang === 'ar' ? 'مشاهدة العرض' : 'Watch Demo'}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* Features Section */}
+  <section className="py-16 bg-white">
+    <div className="max-w-6xl mx-auto px-4">
+      <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">{t.features}</h3>
+      <div className="grid md:grid-cols-3 gap-8">
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-emerald-100 to-emerald-50">
+          <BookOpen className="h-12 w-12 text-emerald-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature1}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'كورسات مصممة للمبتدئين' : 'Courses designed for beginners'}</p>
+        </div>
+        
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50">
+          <Globe className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature2}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'ترجمة فورية لجميع اللغات' : 'Instant translation to all languages'}</p>
+        </div>
+        
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-green-100 to-green-50">
+          <Shield className="h-12 w-12 text-green-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature3}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'استثمارات متوافقة مع الشريعة' : 'Sharia-compliant investments'}</p>
+        </div>
+        
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-purple-100 to-purple-50">
+          <BarChart3 className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature4}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'تحليلات مدعومة بالذكاء الاصطناعي' : 'AI-powered analysis'}</p>
+        </div>
+        
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-orange-100 to-orange-50">
+          <Users className="h-12 w-12 text-orange-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature5}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'شراكات مع البنوك الكبرى' : 'Partnerships with major banks'}</p>
+        </div>
+        
+        <div className="text-center p-6 rounded-lg bg-gradient-to-br from-red-100 to-red-50">
+          <DollarSign className="h-12 w-12 text-red-600 mx-auto mb-4" />
+          <h4 className="text-xl font-semibold mb-2">{t.feature6}</h4>
+          <p className="text-gray-600">{currentLang === 'ar' ? 'عمولة منخفضة وشفافة' : 'Low and transparent commission'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Pricing Section */}
+  <section className="py-16 bg-gray-50">
+    <div className="max-w-4xl mx-auto px-4">
+      <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">{t.pricing}</h3>
+      <div className="grid md:grid-cols-2 gap-8">
+        <div className={`p-8 rounded-lg shadow-lg bg-white border-2 ${selectedPlan === 'basic' ? 'border-emerald-500' : 'border-gray-200'}`}>
+          <div className="text-center">
+            <h4 className="text-2xl font-bold text-gray-800 mb-4">{t.basicPlan}</h4>
+            <div className="text-4xl font-bold text-emerald-600 mb-2">$99</div>
+            <p className="text-gray-600 mb-6">{currentLang === 'ar' ? 'كورسات أساسية للتعليم' : 'Basic educational courses'}</p>
+            <ul className="text-left space-y-3 mb-8">
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'دروس تفاعلية' : 'Interactive lessons'}
+              </li>
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'شهادة إتمام' : 'Completion certificate'}
+              </li>
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'دعم فني' : 'Technical support'}
+              </li>
+            </ul>
+            <button 
+              onClick={() => setSelectedPlan('basic')}
+              className="w-full bg-emerald-600 text-white py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors"
+            >
+              {currentLang === 'ar' ? 'اختيار الخطة' : 'Choose Plan'}
+            </button>
+          </div>
+        </div>
+        
+        <div className={`p-8 rounded-lg shadow-lg bg-white border-2 ${selectedPlan === 'premium' ? 'border-emerald-500' : 'border-gray-200'} relative`}>
+          <div className="absolute top-0 right-4 bg-emerald-600 text-white px-3 py-1 rounded-b-lg text-sm font-semibold">
+            {currentLang === 'ar' ? 'الأكثر شيوعاً' : 'Most Popular'}
+          </div>
+          <div className="text-center">
+            <h4 className="text-2xl font-bold text-gray-800 mb-4">{t.premiumPlan}</h4>
+            <div className="text-4xl font-bold text-emerald-600 mb-2">$149</div>
+            <p className="text-gray-600 mb-6">{currentLang === 'ar' ? 'دروس مباشرة مع خبراء' : 'Live lessons with experts'}</p>
+            <ul className="text-left space-y-3 mb-8">
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'كل ميزات الخطة الأساسية' : 'All basic plan features'}
+              </li>
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'دروس مباشرة' : 'Live sessions'}
+              </li>
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'استشارات شخصية' : 'Personal consultations'}
+              </li>
+              <li className="flex items-center">
+                <ChevronRight className="h-5 w-5 text-emerald-600 mr-2" />
+                {currentLang === 'ar' ? 'تحليل ذكي متقدم' : 'Advanced AI analysis'}
+              </li>
+            </ul>
+            <button 
+              onClick={() => setSelectedPlan('premium')}
+              className="w-full bg-emerald-600 text-white py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors"
+            >
+              {currentLang === 'ar' ? 'اختيار الخطة' : 'Choose Plan'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* AI Analysis Section */}
+  <section className="py-16 bg-white">
+    <div className="max-w-4xl mx-auto px-4">
+      <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">{t.aiAnalysis}</h3>
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-8 rounded-lg text-white">
+        <div className="flex items-center justify-between mb-6">
+          <h4 className="text-2xl font-bold">{currentLang === 'ar' ? 'الأسهم الحلال المتاحة' : 'Available Halal Stocks'}</h4>
+          <button 
+            onClick={generateAIAnalysis}
+            className="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center"
+          >
+            <Zap className="h-5 w-5 mr-2" />
+            {t.getAnalysis}
+          </button>
+        </div>
+        
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          {stockData.map((stock, index) => (
+            <div key={index} className="bg-white/20 p-4 rounded-lg backdrop-blur-sm">
+              <div className="flex justify-between items-center mb-2">
+                <h5 className="font-semibold">{stock.name}</h5>
+                <Shield className="h-4 w-4 text-green-300" />
+              </div>
+              <div className="text-2xl font-bold">${stock.price}</div>
+              <div className={`text-sm ${stock.change.startsWith('+') ? 'text-green-300' : 'text-red-300'}`}>
+                {stock.change}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {aiAnalysis && (
+          <div className="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+            <h5 className="text-xl font-bold mb-4 flex items-center">
+              <Award className="h-6 w-6 mr-2" />
+              {currentLang === 'ar' ? 'توصية ذكية' : 'Smart Recommendation'}
+            </h5>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div>
+                <div className="text-sm opacity-75">{currentLang === 'ar' ? 'السهم' : 'Stock'}</div>
+                <div className="text-lg font-semibold">{aiAnalysis.stock}</div>
+              </div>
+              <div>
+                <div className="text-sm opacity-75">{currentLang === 'ar' ? 'التوصية' : 'Recommendation'}</div>
+                <div className="text-lg font-semibold text-green-300">{aiAnalysis.recommendation}</div>
+              </div>
+              <div>
+                <div className="text-sm opacity-75">{currentLang === 'ar' ? 'مستوى الثقة' : 'Confidence'}</div>
+                <div className="text-lg font-semibold">{aiAnalysis.confidence}</div>
+              </div>
+            </div>
+            <div className="mt-4">
+              <div className="text-sm opacity-75">{currentLang === 'ar' ? 'السبب' : 'Reason'}</div>
+              <div className="text-lg">{aiAnalysis.reason}</div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {/* Investment Section */}
+  <section className="py-16 bg-emerald-50">
+    <div className="max-w-4xl mx-auto px-4 text-center">
+      <h3 className="text-3xl font-bold text-gray-800 mb-6">{t.investment}</h3>
+      <p className="text-xl text-gray-600 mb-8">
+        {currentLang === 'ar' 
+          ? "ابدأ استثمارك بعد إكمال التعليم مع ضمان 100% حلال"
+          : "Start your investment after completing education with 100% halal guarantee"
+        }
+      </p>
+      
+      <div className="bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+        <h4 className="text-2xl font-bold text-gray-800 mb-6">
+          {currentLang === 'ar' ? 'هيكل العمولات' : 'Commission Structure'}
+        </h4>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="text-center">
+            <div className="text-3xl font-bold text-emerald-600 mb-2">2%</div>
+            <div className="text-gray-600">{currentLang === 'ar' ? 'عمولة الاستثمار' : 'Investment Commission'}</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-bold text-emerald-600 mb-2">2%</div>
+            <div className="text-gray-600">{currentLang === 'ar' ? 'عمولة السحب' : 'Withdrawal Commission'}</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-bold text-emerald-600 mb-2">2%</div>
+            <div className="text-gray-600">{currentLang === 'ar' ? 'عمولة التداول' : 'Trading Commission'}</div>
+          </div>
+        </div>
+        
+        <button className="w-full bg-emerald-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-emerald-700 transition-colors mt-8">
+          {t.startInvesting}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-gray-800 text-white py-12">
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="text-center">
+        <div className="flex items-center justify-center mb-6">
+          <TrendingUp className="h-8 w-8 text-emerald-400 mr-3" />
+          <h4 className="text-2xl font-bold">{t.title}</h4>
+        </div>
+        <p className="text-gray-400 mb-6">
+          {currentLang === 'ar' 
+            ? "منصة شاملة للتداول والاستثمار الحلال مع التعليم المتطور"
+            : "Comprehensive platform for halal trading and investment with advanced education"
+          }
+        </p>
+        <div className="text-sm text-gray-500">
+          {currentLang === 'ar' 
+            ? "البداية من دبي والسعودية - قريباً في جميع أنحاء العالم"
+            : "Starting from Dubai and Saudi Arabia - Coming soon worldwide"
+          }
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+```
+
+);
+};
+
+export default TradingPlatformMVP;
